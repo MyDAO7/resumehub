@@ -1,0 +1,30 @@
+/* Career assistant widget */
+.rh-chat{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.rh-chat-fab{min-height:52px;padding:0 20px 0 16px;border-radius:999px;border:0;background:var(--acc);color:#fff;font:600 15px Geist,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 28px -10px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px}
+.rh-chat-fab::before{content:"";width:22px;height:18px;border-radius:6px 6px 6px 2px;background:#fff;opacity:.95}
+.rh-chat.open .rh-chat-fab{display:none}
+.rh-chat-panel{width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 100px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+.rh-chat-panel[hidden]{display:none}
+.rh-chat-panel header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--ink);color:var(--card)}
+.rh-chat-panel header b{display:block;font-size:16px}
+.rh-chat-panel header span{font-size:12px;opacity:.75}
+.rh-chat-panel header button{width:40px;height:40px;border:0;border-radius:50%;background:none;color:inherit;font-size:24px;cursor:pointer}
+.rh-chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.rh-chat .msg{max-width:88%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.rh-chat .msg p{margin:0 0 6px}.rh-chat .msg p:last-child{margin:0}
+.rh-chat .msg ul{margin:4px 0 6px;padding-left:18px}
+.rh-chat .msg li{margin:2px 0}
+.rh-chat .msg code{font-size:13px;background:var(--bg);padding:1px 4px;border-radius:4px}
+.rh-chat .msg.bot{align-self:flex-start;background:var(--bg);border-bottom-left-radius:4px}
+.rh-chat .msg.user{align-self:flex-end;background:var(--ink);color:var(--card);border-bottom-right-radius:4px}
+.rh-chat .msg.typing{color:var(--mute);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.4}}
+.rh-chat-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.rh-chat-sugg[hidden]{display:none}
+.rh-chat-sugg button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:14px Geist,system-ui,sans-serif;cursor:pointer}
+.rh-chat-sugg button:hover{border-color:var(--acc)}
+.rh-chat-panel form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:flex-end}
+.rh-chat-panel textarea{flex:1;min-height:44px;max-height:120px;resize:none;background:var(--bg)}
+.rh-chat-panel .btn{min-height:44px}
+@media (max-width:520px){.rh-chat{right:12px;bottom:12px}.rh-chat-panel{height:calc(100vh - 80px)}}
+@media (prefers-reduced-motion:reduce){.rh-chat .msg.typing{animation:none}}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeHub</title>
+<meta name="claude:search" content="ResumeHub is a career guidance website for students and job seekers. Visitors pick a resume template, answer a guided resume builder, check their resume against a job description with an ATS keyword checker, read writing tips and common mistakes, and browse career resources. Guided step-by-step builder emails the PDF. Clean aluminium-grey and black design with an orange accent, like a resume builder or career centre site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2316181b%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home"><span class="mark">R</span>ResumeHub</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#templates">Templates</a>
+      <a href="builder.html">Builder</a>
+      <a href="#tips">Writing tips</a>
+      <a href="#ats">ATS guide</a>
+      <a href="#mistakes">Mistakes</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Build a resume that gets past the robots and in front of people.</h1>
+      <p class="lead">Free templates, a live builder, an ATS keyword checker and plain-language guidance for students and job seekers.</p>
+      <div class="cta">
+        <a class="btn primary" href="builder.html">Start building</a>
+        <a class="btn ghost" href="#ats">Check my resume</a>
+      </div>
+      <ul class="stats">
+        <li><b>4</b> templates</li>
+        <li><b>120</b> action verbs</li>
+        <li><b>12</b> common mistakes</li>
+      </ul>
+    </div>
+    <div class="hero-pic" aria-hidden="true">
+      <div class="paper">
+        <div class="p-name">Priya Raman</div>
+        <div class="p-role">Computer Science student</div>
+        <div class="p-line w90"></div><div class="p-line w70"></div>
+        <div class="p-h">Experience</div>
+        <div class="p-line w95"></div><div class="p-line w80"></div><div class="p-line w60"></div>
+        <div class="p-h">Skills</div>
+        <div class="p-chips"><i>Python</i><i>SQL</i><i>React</i><i>Git</i></div>
+        <div class="p-h">Education</div>
+        <div class="p-line w75"></div>
+      </div>
+      <div class="dial">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="val"/></svg>
+        <div class="dial-txt"><b>86%</b><span>ATS match</span></div>
+      </div>
+      <div class="tag t1">Keywords matched</div>
+      <div class="tag t2">Quantified results</div>
+    </div>
+  </div>
+  <div class="wrap steps">
+    <div><b>1</b><span>Pick a template</span></div>
+    <div><b>2</b><span>Answer guided questions</span></div>
+    <div><b>3</b><span>Check it against a job ad</span></div>
+    <div><b>4</b><span>Get the PDF by email</span></div>
+  </div>
+</section>
+
+<!-- TEMPLATES -->
+<section class="band" id="templates">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Resume templates</h2>
+      <p>Every template is single-column with standard headings, so applicant tracking systems can read it.</p>
+    </div>
+    <div class="filters" id="tplFilters" role="tablist" aria-label="Filter templates"></div>
+    <div class="tpl-grid" id="tplGrid"></div>
+  </div>
+</section>
+
+<!-- BUILDER CTA -->
+<section class="band alt" id="builder">
+  <div class="wrap cta-band">
+    <div>
+      <h2>Answer a few questions. Get a finished resume.</h2>
+      <p class="lead">The guided builder asks about one thing at a time: your goal, contact details, education, experience, projects, skills and more. It coaches every bullet, drafts your summary, then sends the PDF straight to your inbox.</p>
+      <ul class="cta-list">
+        <li>One question per screen, with tips for each</li>
+        <li>Live preview in four templates</li>
+        <li>Saved automatically, so you can come back later</li>
+        <li>Download as PDF or email it to yourself</li>
+      </ul>
+      <a class="btn primary" href="builder.html">Start the guided builder</a>
+    </div>
+    <div class="cta-pic" aria-hidden="true">
+      <div class="cta-q"><small>Question 9 of 18</small><b>Tell me about your work experience.</b><span class="cta-field">Software Engineering Intern</span><span class="cta-field">Built a React dashboard used by 5,000+ customers</span><span class="cta-ok">✓ Every point has a number</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="band" id="tips">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Writing tips, section by section</h2>
+      <p>What recruiters look for in each part of a resume, with examples you can adapt.</p>
+    </div>
+    <div class="tabs" id="tipTabs" role="tablist" aria-label="Resume sections"></div>
+    <div class="tip-panel" id="tipPanel" role="tabpanel"></div>
+
+    <div class="verbs">
+      <h3>Action verb finder</h3>
+      <p>Start every bullet with a strong verb. Tap a verb to copy it.</p>
+      <div class="filters" id="verbFilters"></div>
+      <div class="chips" id="verbChips"></div>
+      <p class="note" id="verbMsg" role="status"></p>
+    </div>
+
+    <div class="formula">
+      <h3>The bullet formula</h3>
+      <div class="formula-row">
+        <div><b>Action verb</b><span>Led</span></div>
+        <div><b>What you did</b><span>a 4-person team to rebuild the club website</span></div>
+        <div><b>Result with a number</b><span>raising sign-ups by 35% in one term</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATS -->
+<section class="band dark" id="ats">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Beat the ATS</h2>
+      <p>Most large employers screen resumes with an applicant tracking system (ATS) before a person reads them. Here is how it works, and a checker to test yours.</p>
+    </div>
+    <ol class="flow">
+      <li><b>You apply</b><span>Your file is uploaded to the employer's ATS.</span></li>
+      <li><b>It is parsed</b><span>Text is pulled into fields: name, jobs, dates, skills.</span></li>
+      <li><b>It is searched</b><span>Recruiters filter and rank by keywords from the job ad.</span></li>
+      <li><b>A person reads</b><span>Only the best matches are opened by a recruiter.</span></li>
+    </ol>
+    <div class="ats-rules" id="atsRules"></div>
+
+    <div class="checker">
+      <h3>ATS keyword checker</h3>
+      <div class="row2">
+        <label>Job description<textarea id="jd" rows="9" placeholder="Paste the job ad here"></textarea></label>
+        <label>Your resume text<textarea id="rt" rows="9" placeholder="Paste your resume text here"></textarea></label>
+      </div>
+      <div class="form-actions">
+        <button class="btn primary" id="checkBtn" type="button">Check match</button>
+        <button class="btn ghost" id="useBuilderBtn" type="button">Use my saved resume</button>
+        <button class="btn ghost" id="demoBtn" type="button">Try an example</button>
+      </div>
+      <div class="result" id="atsResult" aria-live="polite"></div>
+      <p class="note">The checker compares words and two-word phrases. Real ATS products differ, so use it as a guide, not a guarantee.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISTAKES -->
+<section class="band" id="mistakes">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Common resume mistakes</h2>
+      <p>Tap a card to see the fix.</p>
+    </div>
+    <div class="mist-grid" id="mistGrid"></div>
+
+    <div class="quiz">
+      <h3>Quick quiz: which bullet is stronger?</h3>
+      <div id="quiz"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="band alt" id="resources">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Career resources</h2>
+      <p>Short guides for the steps around your resume.</p>
+    </div>
+    <div class="res-tools">
+      <input id="resSearch" type="search" placeholder="Search guides" aria-label="Search guides">
+      <div class="filters" id="resFilters"></div>
+    </div>
+    <div class="res-grid" id="resGrid"></div>
+    <p class="note" id="resEmpty" hidden>No guides match that search.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#home"><span class="mark">R</span>ResumeHub</a>
+      <p>Career guidance for students and job seekers.</p>
+    </div>
+    <nav>
+      <a href="#templates">Templates</a><a href="builder.html">Builder</a><a href="#tips">Writing tips</a>
+      <a href="#ats">ATS guide</a><a href="#mistakes">Mistakes</a><a href="#resources">Resources</a>
+    </nav>
+  </div>
+</footer>
+
+<a href="#home" class="to-top" id="toTop" aria-label="Back to top">Top</a>
+
+<script src="resume.js"></script>
+<script src="app.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

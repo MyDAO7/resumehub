@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResumeHub builder</title>
+<meta name="claude:search" content="The ResumeHub guided resume builder asks one question at a time about everything a strong resume needs: target role, contact details, education, experience, projects, skills, certifications and a summary. A live resume preview updates beside the questions, with bullet-writing coaching, skill suggestions, four templates, PDF download and emailing the resume to yourself. Grey, black and orange interface like a step-by-step form wizard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2316181b%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="builder.css">
+</head>
+<body class="wiz-body">
+
+<header class="wiz-top">
+  <a class="logo" href="index.html"><span class="mark">R</span><span class="logo-txt">ResumeHub</span></a>
+  <div class="wiz-sections" id="sections" aria-label="Progress"></div>
+  <div class="wiz-top-right">
+    <span class="save-state" id="saveState" role="status"></span>
+    <button class="btn ghost small" id="previewBtn" type="button" aria-controls="previewPane" aria-expanded="false">Preview</button>
+  </div>
+  <div class="wiz-progress"><i id="progressBar"></i></div>
+</header>
+
+<main class="wiz">
+  <section class="wiz-q" aria-live="polite">
+    <div class="q-card" id="card">
+      <p class="q-count" id="qCount"></p>
+      <h1 class="q-title" id="qTitle"></h1>
+      <p class="q-help" id="qHelp"></p>
+      <div class="q-body" id="qBody"></div>
+      <p class="q-error" id="qError" role="alert"></p>
+      <div class="q-nav">
+        <button class="btn ghost" id="backBtn" type="button">Back</button>
+        <button class="btn link" id="skipBtn" type="button">Skip for now</button>
+        <button class="btn primary" id="nextBtn" type="button">Next</button>
+      </div>
+      <p class="q-kbd">Press Enter to continue</p>
+    </div>
+    <aside class="q-tip" id="qTip"></aside>
+  </section>
+
+  <section class="wiz-preview" id="previewPane" aria-label="Resume preview">
+    <div class="pv-bar">
+      <span>Live preview</span>
+      <div class="pv-tpls" id="pvTpls"></div>
+      <button class="btn ghost small pv-close" id="previewClose" type="button">Close</button>
+    </div>
+    <div class="pv-scroll"><div class="pv-page"><article class="resume" id="preview"></article></div></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="resume.js"></script>
+<script src="builder.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
