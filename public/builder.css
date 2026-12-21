@@ -8,7 +8,7 @@
 .wiz-top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:0 clamp(16px,3vw,28px);height:64px;background:var(--card);border-bottom:1px solid var(--line)}
 .wiz-sections{flex:1;display:flex;gap:4px;justify-content:center;overflow-x:auto;scrollbar-width:none}
 .wiz-sections::-webkit-scrollbar{display:none}
-.sec-chip{flex:none;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--mute);font:500 14px Geist,system-ui,sans-serif;cursor:pointer}
+.sec-chip{flex:none;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:0;background:none;color:var(--mute);font:500 14px var(--font);cursor:pointer}
 .sec-chip i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;border:1.5px solid var(--line)}
 .sec-chip.done i{background:var(--ink);border-color:var(--ink);color:var(--card)}
 .sec-chip.on{background:var(--bg);color:var(--ink)}
@@ -53,7 +53,7 @@
 .entry{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
 .entry-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .entry-head b{font-size:15px}
-.entry-head button{min-height:36px;border:0;background:none;color:var(--bad);font:500 14px Geist,system-ui,sans-serif;cursor:pointer;padding:0 6px}
+.entry-head button{min-height:36px;border:0;background:none;color:var(--bad);font:500 14px var(--font);cursor:pointer;padding:0 6px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .check{flex-direction:row;align-items:center;gap:10px;font-weight:400;min-height:44px}
 .check input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
@@ -64,7 +64,7 @@
 .coach .warn{color:var(--bad)}
 .coach em{font-style:normal;color:var(--mute)}
 .verb-row{display:flex;flex-wrap:wrap;gap:6px}
-.verb-row button{min-height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px Geist,system-ui,sans-serif;cursor:pointer}
+.verb-row button{min-height:34px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px var(--font);cursor:pointer}
 .verb-row button:hover{border-color:var(--acc)}
 
 /* chips input */
@@ -76,7 +76,7 @@
 .tag-chip button{width:28px;height:28px;border:0;border-radius:50%;background:none;color:inherit;font-size:16px;cursor:pointer}
 .suggest{font-size:14px;color:var(--mute)}
 .suggest-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.suggest-row button{min-height:34px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--ink);font:14px Geist,system-ui,sans-serif;cursor:pointer}
+.suggest-row button{min-height:34px;padding:0 12px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--ink);font:14px var(--font);cursor:pointer}
 .suggest-row button:hover{border-style:solid;border-color:var(--acc)}
 
 /* finish */
@@ -98,14 +98,14 @@
 :root[data-theme=dark] .pv-bar{color:#eceef0;background:#1d1f22}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pv-bar{color:#eceef0;background:#1d1f22}}
 .pv-tpls{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
-.pv-tpls button{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:none;color:inherit;font:13px Geist,system-ui,sans-serif;cursor:pointer}
+.pv-tpls button{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid transparent;background:none;color:inherit;font:13px var(--font);cursor:pointer}
 .pv-tpls button[aria-pressed=true]{background:#16181b;color:#fff}
 .pv-close{display:none}
 .pv-scroll{flex:1;overflow:auto;padding:24px}
 .pv-page{width:640px;margin:0 auto;transform-origin:top left}
 .pv-page .resume{min-height:828px}
 .resume .flash{animation:flash 1.2s ease-out}
-@keyframes flash{from{background:#ffe2d3}to{background:transparent}}
+@keyframes flash{from{background:color-mix(in srgb,var(--acc) 18%,#fff)}to{background:transparent}}
 
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
