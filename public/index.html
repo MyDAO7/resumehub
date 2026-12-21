@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ResumeHub</title>
-<meta name="claude:search" content="ResumeHub is a career guidance website for students and job seekers. Visitors pick a resume template, answer a guided resume builder, check their resume against a job description with an ATS keyword checker, read writing tips and common mistakes, and browse career resources. Guided step-by-step builder emails the PDF. Clean aluminium-grey and black design with an orange accent, like a resume builder or career centre site.">
+<meta name="claude:search" content="ResumeHub is a career guidance website for students and job seekers. Visitors pick a resume template, answer a guided resume builder, check their resume against a job description with an ATS keyword checker, read writing tips and common mistakes, and browse career resources. Guided step-by-step builder emails the PDF. Navy blue and white design with serif headings, a navy hero band and clean cards, like a professional career centre site.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2316181b%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2719%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chat.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 
@@ -25,6 +26,7 @@
       <a href="#ats">ATS guide</a>
       <a href="#mistakes">Mistakes</a>
       <a href="#resources">Resources</a>
+      <a class="nav-cta" href="builder.html">Build your resume</a>
     </nav>
   </div>
 </header>
@@ -47,25 +49,26 @@
         <li><b>12</b> common mistakes</li>
       </ul>
     </div>
-    <div class="hero-pic" aria-hidden="true">
+    <figure class="hero-pic" aria-hidden="true">
       <div class="paper">
-        <div class="p-name">Priya Raman</div>
-        <div class="p-role">Computer Science student</div>
-        <div class="p-line w90"></div><div class="p-line w70"></div>
+        <div class="p-name">Ayesha Khan</div>
+        <div class="p-role">Junior Data Analyst</div>
+        <div class="p-line w60"></div>
         <div class="p-h">Experience</div>
-        <div class="p-line w95"></div><div class="p-line w80"></div><div class="p-line w60"></div>
-        <div class="p-h">Skills</div>
-        <div class="p-chips"><i>Python</i><i>SQL</i><i>React</i><i>Git</i></div>
+        <div class="p-row"><b>Data Analyst Intern, Systems Ltd</b><span>2026</span></div>
+        <div class="p-line w95"></div><div class="p-line w80"></div><div class="p-line w70"></div>
         <div class="p-h">Education</div>
-        <div class="p-line w75"></div>
+        <div class="p-row"><b>BS Computer Science</b><span>2026</span></div>
+        <div class="p-line w60"></div>
+        <div class="p-h">Skills</div>
+        <div class="p-chips"><i>SQL</i><i>Python</i><i>Power BI</i><i>Excel</i></div>
       </div>
-      <div class="dial">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="val"/></svg>
-        <div class="dial-txt"><b>86%</b><span>ATS match</span></div>
-      </div>
-      <div class="tag t1">Keywords matched</div>
-      <div class="tag t2">Quantified results</div>
-    </div>
+      <figcaption class="score-chip">
+        <b>86%</b>
+        <span>ATS keyword match</span>
+        <i><em style="width:86%"></em></i>
+      </figcaption>
+    </figure>
   </div>
   <div class="wrap steps">
     <div><b>1</b><span>Pick a template</span></div>
@@ -204,15 +207,20 @@
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div>
+    <div class="foot-brand">
       <a class="logo" href="#home"><span class="mark">R</span>ResumeHub</a>
-      <p>Career guidance for students and job seekers.</p>
+      <p>Free, practical career guidance for students and job seekers.</p>
     </div>
-    <nav>
-      <a href="#templates">Templates</a><a href="builder.html">Builder</a><a href="#tips">Writing tips</a>
-      <a href="#ats">ATS guide</a><a href="#mistakes">Mistakes</a><a href="#resources">Resources</a>
+    <nav aria-label="Build">
+      <h4>Build</h4>
+      <a href="builder.html">Guided builder</a><a href="#templates">Templates</a><a href="#ats">ATS checker</a>
+    </nav>
+    <nav aria-label="Learn">
+      <h4>Learn</h4>
+      <a href="#tips">Writing tips</a><a href="#mistakes">Common mistakes</a><a href="#resources">Career resources</a>
     </nav>
   </div>
+  <div class="wrap foot-base"><p>© 2026 ResumeHub. Built for students and job seekers.</p></div>
 </footer>
 
 <a href="#home" class="to-top" id="toTop" aria-label="Back to top">Top</a>
