@@ -6,127 +6,138 @@ A career guidance website for students and job seekers. It has a guided resume b
 
 | Part | Tech | Folder |
 |---|---|---|
-| Website and builder | Plain HTML, CSS and JavaScript (no build step) | `public/` |
-| API server | Node.js 20+ and Express | `server/` |
-| Database | PostgreSQL 13+ | `db/schema.sql` |
-| PDF resumes | PDFKit | `server/pdf.js` |
-| Email | Nodemailer over SMTP (Gmail, Outlook, Brevo, SendGrid...) | `server/mail.js` |
-| AI assistant | Claude API (`@anthropic-ai/sdk`) | `server/chat.js` |
+| Website and builder | HTML, CSS and JavaScript (no build step) | `public/` |
+| API (backend) | PHP 8.1+ (plain PHP, no framework) | `app/`, `public/api.php` |
+| Database | MySQL / MariaDB, PostgreSQL or SQLite through PDO | `db/` |
+| PDF resumes | FPDF (included in `lib/`) | `app/ResumePdf.php` |
+| Email | PHPMailer over SMTP (included in `lib/`) | `app/Mailer.php` |
+| AI assistant (optional) | Claude API through the Anthropic PHP SDK | `app/ChatAssistant.php` |
 
 ```
-public/   index.html (home and guides), builder.html (guided builder), resume.js (shared renderer), chat.js (assistant widget)
-server/   server.js (routes), store.js (PostgreSQL), pdf.js, mail.js, chat.js, validate.js
-db/       schema.sql, setup.js
-test/     api.test.js
+public/     index.html, builder.html, css, js   + api.php (the API entry point) and .htaccess
+app/        Api.php (routes), Database.php, Validator.php, ResumePdf.php, Mailer.php, ChatAssistant.php, RateLimiter.php, Env.php
+db/         schema.mysql.sql, schema.pgsql.sql, schema.sqlite.sql, setup.php
+lib/        FPDF and PHPMailer (copied in, so no Composer is needed)
+tests/      api_test.php
+router.php  lets PHP's built-in server run the site
 ```
 
-## Run it on your computer
-
-You need **Node.js 20 or newer** and **PostgreSQL**.
-
-1. Create a database user and database (run in a terminal):
-
-   ```bash
-   psql -U postgres -c "CREATE USER resumehub WITH PASSWORD 'choose-a-password';"
-   psql -U postgres -c "CREATE DATABASE resumehub OWNER resumehub;"
-   ```
-
-   On Windows, run these in "SQL Shell (psql)" without the `psql -U postgres -c` part.
-
-2. Install and configure:
-
-   ```bash
-   npm install
-   cp .env.example .env        # Windows: copy .env.example .env
-   ```
-
-   Open `.env` and set `DATABASE_URL`, for example
-   `postgres://resumehub:choose-a-password@localhost:5432/resumehub`
-
-3. Create the tables and start the server:
-
-   ```bash
-   npm run db:setup
-   npm start
-   ```
-
-4. Open http://localhost:3000
-
-Without email settings the server runs in **test mode**: "Send it" works, but emails are saved as `.eml` files in `data/outbox/` instead of being delivered. You can open them with any mail app to see what users will get.
-
-## Turn on real email
-
-Fill in the SMTP lines in `.env` and restart. With Gmail:
-
-1. Turn on 2-Step Verification on the Google account.
-2. Create an **App password** at https://myaccount.google.com/apppasswords
-3. Set:
-   ```
-   SMTP_HOST=smtp.gmail.com
-   SMTP_PORT=465
-   SMTP_USER=you@gmail.com
-   SMTP_PASS=the-16-letter-app-password
-   MAIL_FROM="ResumeHub <you@gmail.com>"
-   ```
-
-Gmail allows roughly 500 emails a day. For a public site, use a transactional email service (Brevo, SendGrid, Mailgun, Amazon SES) with your own domain so emails don't land in spam.
-
-## Turn on the AI assistant
-
-The chat button works without any setup, using built-in answers to common questions. To make it a real AI assistant, install the Claude SDK (`npm install @anthropic-ai/sdk`, about 34 MB, so it's optional) and add a Claude API key from https://console.anthropic.com to `.env`:
-
-```
-ANTHROPIC_API_KEY=sk-ant-...
-```
-
-It uses `claude-opus-5-5` by default (change with `CHAT_MODEL`). Each question costs a small amount on your Anthropic account; `RATE_CHATS_PER_MIN` limits how often one visitor can ask. The assistant sees the visitor's current resume draft (without the photo) so it can give specific advice.
-
-## Run the tests
-
-The tests use a separate database:
-
-```bash
-psql -U postgres -c "CREATE DATABASE resumehub_test OWNER resumehub;"
-TEST_DATABASE_URL=postgres://resumehub:choose-a-password@localhost:5432/resumehub_test npm test
-```
-
-## Put it online
-
-Any Node.js host works. One simple setup:
-
-- **Database:** create a free PostgreSQL database on Supabase, Neon or Render. Copy its connection string into `DATABASE_URL` and set `DATABASE_SSL=true`.
-- **Server:** deploy this folder to Render or Railway as a Node web service. Build command `npm install`, start command `npm run db:setup && npm start`. Add the `.env` values in the host's environment settings, set `SITE_URL` to your public address and `TRUST_PROXY=true`.
+Nothing to compile and no `composer install` needed: PHP with the PDO extension for your database is enough.
 
 ## API
 
-All routes are under `/api`. A resume can only be read or changed with the secret edit token returned when it is created (sent as the `X-Edit-Token` header). The browser keeps it in local storage.
+| Method | Path | What it does |
+|---|---|---|
+| GET | `/api/health` | Is the server, database, email and AI ready? |
+| POST | `/api/resumes` | Save a new resume. Returns its id and a secret edit token |
+| GET / PUT / DELETE | `/api/resumes/{id}` | Read, update or delete (send the token in the `X-Edit-Token` header) |
+| GET | `/api/resumes/{id}/pdf` | Download the resume as a PDF |
+| POST | `/api/resumes/{id}/email` | Email the PDF to `{ "to": "..." }` (or to the resume's own email) |
+| POST | `/api/chat` | Ask the AI career assistant (streams the answer) |
 
-| Method and path | What it does |
-|---|---|
-| `GET /health` | Server, database, email and assistant status |
-| `POST /resumes` | Create a resume. Returns `id` and `token` |
-| `GET /resumes/:id` | Read a resume |
-| `PUT /resumes/:id` | Save a resume |
-| `DELETE /resumes/:id` | Delete a resume and its email log |
-| `GET /resumes/:id/pdf` | Download the PDF |
-| `POST /resumes/:id/email` | Email the PDF. Body: `{ "to": "address" }` (defaults to the resume's email) |
-| `POST /chat` | Ask the assistant. Body: `{ "messages": [...], "resume": {...} }`. Streams plain text |
+Every resume is stored as JSON in the `resumes` table, with the name, email, target role and template in their own columns for searching. Each email sent is recorded in `email_log`, which also enforces the "5 emails per resume per day" limit. Only the SHA-256 hash of the edit token is stored.
 
-## Database tables
+## Run it on Linux / WSL (Kali, Ubuntu)
 
-- `resumes`: one row per resume. The whole resume is stored as JSON in `data`; name, email, target role and template are also exposed as columns for searching and reporting.
-- `email_log`: one row per email sent, used for the daily limit.
+1. Install PHP and its database drivers:
 
-To switch to another database, rewrite only `server/store.js`; nothing else talks to the database.
+   ```bash
+   sudo apt update
+   sudo apt install -y php-cli php-pgsql php-mysql php-sqlite3 php-mbstring php-curl php-gd
+   ```
 
-## Safety limits
+2. Create a database. With **PostgreSQL**:
 
-- Edit tokens are stored only as SHA-256 hashes.
-- Every field is trimmed and length-capped on the server; photos must be JPEG or PNG data under about 300 KB.
-- Each resume can be emailed 5 times a day, and each connection can send 10 emails an hour (change in `.env`).
-- The site sends security headers, including a Content Security Policy.
+   ```bash
+   sudo -u postgres psql -c "CREATE USER resumehub WITH PASSWORD 'change-me';"
+   sudo -u postgres psql -c "CREATE DATABASE resumehub OWNER resumehub;"
+   ```
 
-## Known limits
+   Or with **MySQL / MariaDB**:
 
-- PDFs use the standard Helvetica and Times fonts, which cover English and most Western European characters. Names in Urdu, Arabic or other scripts need an embedded font; add one in `server/pdf.js` with `doc.registerFont`.
-- There are no user accounts yet. A resume belongs to the browser that created it.
+   ```bash
+   sudo mysql -e "CREATE DATABASE resumehub CHARACTER SET utf8mb4; CREATE USER 'resumehub'@'localhost' IDENTIFIED BY 'change-me'; GRANT ALL ON resumehub.* TO 'resumehub'@'localhost';"
+   ```
+
+3. Copy the settings file and put your database details in it (`DB_DRIVER`, `DB_USER`, `DB_PASSWORD`):
+
+   ```bash
+   cp .env.example .env
+   nano .env
+   ```
+
+4. Create the tables and start the site:
+
+   ```bash
+   php db/setup.php
+   php -S localhost:8000 -t public router.php
+   ```
+
+5. Open http://localhost:8000
+
+## Run it with XAMPP (Windows)
+
+1. Copy the whole `resumehub` folder into `C:\xampp\htdocs\`.
+2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+3. Open http://localhost/phpmyadmin, click **New**, create a database called `resumehub`.
+4. Copy `.env.example` to `.env` and set:
+   ```
+   DB_DRIVER=mysql
+   DB_USER=root
+   DB_PASSWORD=
+   ```
+5. Create the tables: open the **Shell** in XAMPP and run `php htdocs/resumehub/db/setup.php`
+   (or in phpMyAdmin, open the database, click **Import** and choose `db/schema.mysql.sql`).
+6. Open http://localhost/resumehub/
+
+The `.htaccess` files send visitors to `public/` and block access to the code, settings and data folders.
+
+## Turn on real email
+
+Without SMTP settings the site runs in **test mode**: "Send it" works, but each email is saved as an `.eml` file in `data/outbox/` instead of being delivered. Open one with any mail app to see what users get.
+
+To send for real with Gmail, turn on 2-Step Verification, create an **App password** (Google Account > Security > App passwords), then set in `.env`:
+
+```
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=465
+SMTP_USER=you@gmail.com
+SMTP_PASS=your16letterapppassword
+MAIL_FROM="ResumeHub <you@gmail.com>"
+```
+
+## Turn on the AI assistant (optional)
+
+Without it, the chat bubble answers common questions from a built-in list. For real AI answers:
+
+```bash
+composer require anthropic-ai/sdk guzzlehttp/guzzle
+```
+
+and set `ANTHROPIC_API_KEY` in `.env` (create a key at https://platform.claude.com). The assistant uses Claude Opus 5.5 at low effort and streams its answer. If the model declines a request, the API retries it on a fallback model.
+
+## Tests
+
+```bash
+php tests/api_test.php
+```
+
+This starts the site on a spare port with a throwaway SQLite database and checks every API route: saving, access with and without the token, all four PDF templates, a photo, test-mode email and its daily limit, bad input and the web pages. To run the same tests on PostgreSQL or MySQL:
+
+```bash
+TEST_DATABASE_URL=postgres://resumehub:change-me@localhost:5432/resumehub_test php tests/api_test.php
+TEST_DATABASE_URL=mysql://resumehub:change-me@localhost:3306/resumehub_test php tests/api_test.php
+```
+
+## Hosting
+
+- **Shared PHP hosting** (InfinityFree, 000webhost, cPanel): upload the folder, create a MySQL database in the panel, put its details in `.env`, import `db/schema.mysql.sql` in phpMyAdmin.
+- **Render / Railway**: they have no built-in PHP, so they use the included `Dockerfile`. On Render: New > Blueprint > pick this repo (`render.yaml` also creates a free PostgreSQL database).
+
+## Security notes
+
+- Resumes can only be read or changed with the secret token the browser got when the resume was created.
+- All input is cleaned and size-limited (`app/Validator.php`); unknown fields are dropped.
+- All database queries use prepared statements.
+- Writes, emails and chat messages are rate limited per IP address.
+- Security headers (CSP, nosniff, frame options) are sent on every API response.

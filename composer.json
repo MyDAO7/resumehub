@@ -1,0 +1,22 @@
+{
+    "name": "mydao7/resumehub",
+    "description": "ResumeHub: guided resume builder with PDF export and email delivery (PHP backend)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-iconv": "*"
+    },
+    "suggest": {
+        "anthropic-ai/sdk": "Turns on the AI career assistant (also needs guzzlehttp/guzzle and ANTHROPIC_API_KEY)",
+        "guzzlehttp/guzzle": "HTTP client used by the Anthropic SDK"
+    },
+    "scripts": {
+        "serve": "php -S localhost:8000 -t public router.php",
+        "db:setup": "php db/setup.php",
+        "test": "php tests/api_test.php"
+    }
+}
