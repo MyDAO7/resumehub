@@ -1,0 +1,10 @@
+# If the whole project folder is inside htdocs, show the site from public/
+# and keep the code, settings and data private.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|lib|db|data|tests|vendor)(/|$) - [F,L]
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule ^(composer\.(json|lock)|router\.php|README\.md|Dockerfile|render\.yaml)$ - [F,L]
+  RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>

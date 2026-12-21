@@ -75,7 +75,7 @@ async function detectMode() {
   if (mode) return mode;
   try {
     const ctl = new AbortController(); setTimeout(() => ctl.abort(), 3000);
-    const r = await fetch('/api/health', { signal: ctl.signal });
+    const r = await fetch('api/health', { signal: ctl.signal });
     mode = r.ok && (await r.json()).chat === 'ai' ? 'ai' : 'basic';
   } catch { mode = 'basic'; }
   $('chatMode').textContent = mode === 'ai' ? 'AI assistant' : 'Quick answers';
@@ -91,7 +91,7 @@ async function ask(q) {
   try {
     if ((await detectMode()) === 'ai') {
       const resume = window.RH?.loadDraft()?.resume || null;
-      const res = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history, resume }) });
+      const res = await fetch('api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history, resume }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || 'The assistant is unavailable.');
       const reader = res.body.getReader(), dec = new TextDecoder();
       out.classList.remove('typing');

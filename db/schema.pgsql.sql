@@ -1,10 +1,10 @@
--- ResumeHub database schema (PostgreSQL 13+).
--- Safe to run more than once.
+-- ResumeHub database schema for PostgreSQL 13+.
+-- Safe to run more than once. Matches the tables made by the earlier Node.js version.
 
 CREATE TABLE IF NOT EXISTS resumes (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  token_hash  bytea       NOT NULL,              -- SHA-256 of the browser's secret edit token
-  data        jsonb       NOT NULL,              -- the whole resume (sections, bullets, skills...)
+  token_hash  bytea       NOT NULL,
+  data        jsonb       NOT NULL,
   name        text        GENERATED ALWAYS AS (data->>'name') STORED,
   email       text        GENERATED ALWAYS AS (data->>'email') STORED,
   target_role text        GENERATED ALWAYS AS (data->>'targetRole') STORED,

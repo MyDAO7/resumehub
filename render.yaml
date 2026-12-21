@@ -1,15 +1,12 @@
 # One-click deploy on Render: New > Blueprint > pick this repo.
+# Render has no built-in PHP runtime, so it builds the Dockerfile.
 services:
   - type: web
     name: resumehub
-    runtime: node
+    runtime: docker
     plan: free
-    buildCommand: npm ci --omit=dev
-    startCommand: npm run db:setup && npm start
     healthCheckPath: /api/health
     envVars:
-      - key: NODE_VERSION
-        value: "22"
       - key: DATABASE_URL
         fromDatabase:
           name: resumehub-db
@@ -26,8 +23,6 @@ services:
       - key: SMTP_PASS
         sync: false
       - key: MAIL_FROM
-        sync: false
-      - key: ANTHROPIC_API_KEY
         sync: false
 
 databases:

@@ -93,7 +93,7 @@ let saveTimer, saving = Promise.resolve();
 function setSave(t, err) { saveState.textContent = t; saveState.classList.toggle('err', !!err); }
 
 async function api(path, opts = {}) {
-  const res = await fetch('/api' + path, {
+  const res = await fetch('api' + path, {
     ...opts,
     headers: { 'content-type': 'application/json', ...(draft.token ? { 'x-edit-token': draft.token } : {}), ...(opts.headers || {}) }
   });
@@ -564,7 +564,7 @@ async function start(hotData) {
   drawStep(); drawPreview();
   try {
     const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 3000);
-    const res = await fetch('/api/health', { signal: ctl.signal }); clearTimeout(tm);
+    const res = await fetch('api/health', { signal: ctl.signal }); clearTimeout(tm);
     online = res.ok && (await res.json()).ok === true;
   } catch { online = false; }
   setSave(online ? (draft.id ? 'All changes saved' : '') : 'Preview mode: saved in this browser');
